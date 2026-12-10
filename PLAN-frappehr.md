@@ -384,6 +384,11 @@ need a run, preferably after the setup wizard is completed.
   and private file tarballs. The previously stuck `frappehr-backup-29939220`
   Job was removed by renaming the CronJob; the schedule was restored to the
   daily 03:00 run.
+- 2026-12-10: 1.1.3 fixed the Flow sidecar crash after a stop/start: stale
+  `daemon.pid` made `serve` call `ps`, which is absent from the image. The
+  sidecar now removes the runtime PID and socket before launching `serve`.
+  A real stop/start test reached 9/9 containers, and `bench flow-server status`
+  reports the site with a live socket.
 - 2026-12-06: 1.1.2 fixed Flow's missing daemon after a pod restart: the
   `flow-server` sidecar is running, `/home/frappe/frappe-bench/flow-server/flow.sock`
   exists, and `bench flow-server status` reports `frappehr.local`. A test chat
@@ -492,6 +497,7 @@ olares-cli settings apps list
 
 | Chart | App | Date | Notes |
 | --- | --- | --- | --- |
+| 1.1.3 | 16.62.0 | 2026-12-10 | Clear the Flow daemon's stale `daemon.pid`/socket before the sidecar starts, fixing the `ps: not found` crash loop after stop/start; image unchanged at `v16.62.0-suite-r2` |
 | 1.1.2 | 16.62.0 | 2026-12-06 | Run the built-in Flow agent daemon as a sidecar sharing `/home/frappe/frappe-bench/flow-server` with the backend, fixing `flow server unreachable` after a pod restart; image unchanged at `v16.62.0-suite-r2` |
 | 1.1.1 | 16.62.0 | 2026-12-05 | Fix the Hub Wiki link to `/wiki-app`; image `v16.62.0-suite-r2` |
 | 1.1.0 | 16.62.0 | 2026-12-05 | Add CRM 16.7.0, Helpdesk 16.3.0, Wiki 3.6.0 and Insights 3.50.0-dev on the same site, install Telephony as Helpdesk's dependency, add the `/hub` portal and set it as the home page; image `v16.62.0-suite-r1` (internal) |

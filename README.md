@@ -47,8 +47,8 @@ in this chart and their data is kept in the app's own data volume.
 ### From a GitHub release
 
 ```bash
-curl -LO https://github.com/abidals/Frappe-HR-Olares/releases/download/v1.1.2/frappehr-1.1.2.tgz
-olares-cli market upload frappehr-1.1.2.tgz
+curl -LO https://github.com/abidals/Frappe-HR-Olares/releases/download/v1.1.3/frappehr-1.1.3.tgz
+olares-cli market upload frappehr-1.1.3.tgz
 ```
 
 Then open **Market → Local Sources → Upload → Frappe Suite → Install** and
@@ -60,7 +60,7 @@ install time. Note that `--env` exposes the password to your process list and
 shell history:
 
 ```bash
-olares-cli market install frappehr -s upload --version 1.1.2 --watch \
+olares-cli market install frappehr -s upload --version 1.1.3 --watch \
   --env ADMIN_EMAIL=you@example.com \
   --env ADMIN_PASSWORD='choose-a-strong-password'
 ```
@@ -72,7 +72,7 @@ git clone https://github.com/abidals/Frappe-HR-Olares.git
 cd Frappe-HR-Olares
 olares-cli chart lint ./frappehr
 olares-cli chart package ./frappehr -o dist
-olares-cli market upload dist/frappehr-1.1.2.tgz
+olares-cli market upload dist/frappehr-1.1.3.tgz
 ```
 
 Then install `frappehr` from the Local Sources upload bucket as above.
@@ -215,7 +215,8 @@ not preconfigure the Olares Router or any provider, so AI requests fail with a
 provider error until you supply a reachable endpoint and credential.
 
 Flow chat also needs its bench-local agent daemon. This chart runs that daemon
-in the `flow-server` container and restarts it with the pod. A stale or absent
+in the `flow-server` container, clears stale runtime state on each start, and
+restarts it with the pod. A stale or absent
 Unix socket produces `flow server unreachable: ConnectError: [Errno 2]`; check
 the container and `bench flow-server status` if it appears.
 
