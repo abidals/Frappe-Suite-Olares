@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 
-ARG ERPNEXT_VERSION=v16.62.0
-ARG HRMS_VERSION=v16.60.2
-ARG CRM_VERSION=v16.7.0
+ARG ERPNEXT_VERSION=v16.64.0
+ARG HRMS_VERSION=v16.61.0
+ARG CRM_VERSION=v16.10.0
 ARG HELPDESK_VERSION=v16.3.0
-ARG TELEPHONY_COMMIT=99c0c3b2cbd70246ed33295ebe8548e2ddded17d
-ARG WIKI_COMMIT=7edffad95702c9f54e63da0ad9a89594135b3cb5
-ARG INSIGHTS_COMMIT=77e67c55d35c139fcc395abc386494a2b5db5299
+ARG TELEPHONY_COMMIT=ce3eed5283b4145c4d9fd9e79f3fc24aff0a5896
+ARG WIKI_COMMIT=v3.7.0
+ARG INSIGHTS_COMMIT=v3.52.1
 
 # Build the architecture-independent Frappe app assets natively on the build
 # host. This avoids running esbuild under QEMU when the target differs from
@@ -30,10 +30,8 @@ RUN bench get-app --skip-assets --branch "${HRMS_VERSION}" https://github.com/fr
  && git -C apps/telephony checkout "${TELEPHONY_COMMIT}" \
  && bench get-app --skip-assets --branch "${CRM_VERSION}" https://github.com/frappe/crm.git \
  && bench get-app --skip-assets --branch "${HELPDESK_VERSION}" https://github.com/frappe/helpdesk.git \
- && bench get-app --skip-assets --branch develop https://github.com/frappe/wiki.git \
- && git -C apps/wiki checkout "${WIKI_COMMIT}" \
- && bench get-app --skip-assets --branch develop https://github.com/frappe/insights.git \
- && git -C apps/insights checkout "${INSIGHTS_COMMIT}"
+ && bench get-app --skip-assets --branch "${WIKI_COMMIT}" https://github.com/frappe/wiki.git \
+ && bench get-app --skip-assets --branch "${INSIGHTS_COMMIT}" https://github.com/frappe/insights.git
 
 # Studio's Vite build imports socketio_port from the bench config.
 RUN printf '{"socketio_port": 9000}\n' > sites/common_site_config.json
@@ -91,10 +89,8 @@ RUN bench get-app --skip-assets --branch "${HRMS_VERSION}" https://github.com/fr
  && git -C apps/telephony checkout "${TELEPHONY_COMMIT}" \
  && bench get-app --skip-assets --branch "${CRM_VERSION}" https://github.com/frappe/crm.git \
  && bench get-app --skip-assets --branch "${HELPDESK_VERSION}" https://github.com/frappe/helpdesk.git \
- && bench get-app --skip-assets --branch develop https://github.com/frappe/wiki.git \
- && git -C apps/wiki checkout "${WIKI_COMMIT}" \
- && bench get-app --skip-assets --branch develop https://github.com/frappe/insights.git \
- && git -C apps/insights checkout "${INSIGHTS_COMMIT}"
+ && bench get-app --skip-assets --branch "${WIKI_COMMIT}" https://github.com/frappe/wiki.git \
+ && bench get-app --skip-assets --branch "${INSIGHTS_COMMIT}" https://github.com/frappe/insights.git
 
 # Copy only the built assets and generated pages from the assets stage. The
 # target base image keeps its own frappe/erpnext assets, whose hashes differ

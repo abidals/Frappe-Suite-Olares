@@ -13,7 +13,7 @@ metadata:
   title: Frappe Suite
   description: ERPNext, HR, CRM, Helpdesk, Wiki and Insights in one self-hosted workspace.
   icon: https://raw.githubusercontent.com/abidals/Frappe-HR-Olares/main/icon.png
-  version: '1.1.3'
+  version: '1.1.4'
   categories:
   - workspace
   tags:
@@ -39,7 +39,7 @@ permission:
   appData: true
 
 spec:
-  versionName: '16.62.0'
+  versionName: '16.64.0'
   runAsUser: true
   upgradeDescription: |
     Adds Frappe CRM, Helpdesk, Wiki and Insights to the existing Frappe site
@@ -48,8 +48,11 @@ spec:
     users and daily backups; there are no separate Olares apps or links. This
     update also runs Frappe's built-in Flow AI daemon in a restarted-with-the-pod
     sidecar and clears its stale runtime PID before each start, so /flow no
-    longer loses its local socket or crash-loops after a restart. The
-    image keeps the 1.0.5 backup fix and the earlier asset/Socket.IO fixes.
+    longer loses its local socket or crash-loops after a restart. This update
+    also refreshes every upstream app to its latest v16-line release: ERPNext
+    16.64.0, HR 16.61.0, CRM 16.10.0, Wiki 3.7.0, Insights 3.52.1 and a newer
+    Telephony commit. The image keeps the 1.0.5 backup fix and the earlier
+    asset/Socket.IO fixes.
   developer: Frappe Technologies
   website: https://frappe.io
   sourceCode: https://github.com/abidals/Frappe-HR-Olares

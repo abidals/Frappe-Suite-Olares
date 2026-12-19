@@ -11,14 +11,14 @@ and published from your own GitHub repository.
 
 ## What you get
 
-- ERPNext 16.62.0: accounting, selling, buying, stock, manufacturing,
+- ERPNext 16.64.0: accounting, selling, buying, stock, manufacturing,
   projects, assets, quality and support
-- Frappe HR 16.60.2: employees, shifts, attendance, leave, expenses,
+- Frappe HR 16.61.0: employees, shifts, attendance, leave, expenses,
   recruitment, performance, payroll and tax
-- Frappe CRM 16.7.0: leads, deals, contacts, organisations and pipeline
+- Frappe CRM 16.10.0: leads, deals, contacts, organisations and pipeline
 - Frappe Helpdesk 16.3.0: tickets, SLAs, teams and a customer portal
-- Frappe Wiki 3.6.0: internal documentation, spaces and search
-- Frappe Insights 3.50.0-dev: data sources, queries, charts and dashboards
+- Frappe Wiki 3.7.0: internal documentation, spaces and search
+- Frappe Insights 3.52.1: data sources, queries, charts and dashboards
 - `telephony` 0.0.1 as the Helpdesk dependency (not a separate user app)
 - A shared `/hub` portal with one card per installed application
 - MariaDB 11.8 for the site database
@@ -47,8 +47,8 @@ in this chart and their data is kept in the app's own data volume.
 ### From a GitHub release
 
 ```bash
-curl -LO https://github.com/abidals/Frappe-HR-Olares/releases/download/v1.1.3/frappehr-1.1.3.tgz
-olares-cli market upload frappehr-1.1.3.tgz
+curl -LO https://github.com/abidals/Frappe-HR-Olares/releases/download/v1.1.4/frappehr-1.1.4.tgz
+olares-cli market upload frappehr-1.1.4.tgz
 ```
 
 Then open **Market → Local Sources → Upload → Frappe Suite → Install** and
@@ -60,7 +60,7 @@ install time. Note that `--env` exposes the password to your process list and
 shell history:
 
 ```bash
-olares-cli market install frappehr -s upload --version 1.1.3 --watch \
+olares-cli market install frappehr -s upload --version 1.1.4 --watch \
   --env ADMIN_EMAIL=you@example.com \
   --env ADMIN_PASSWORD='choose-a-strong-password'
 ```
@@ -72,7 +72,7 @@ git clone https://github.com/abidals/Frappe-HR-Olares.git
 cd Frappe-HR-Olares
 olares-cli chart lint ./frappehr
 olares-cli chart package ./frappehr -o dist
-olares-cli market upload dist/frappehr-1.1.3.tgz
+olares-cli market upload dist/frappehr-1.1.4.tgz
 ```
 
 Then install `frappehr` from the Local Sources upload bucket as above.
@@ -80,10 +80,10 @@ Then install `frappehr` from the Local Sources upload bucket as above.
 ### Image
 
 The chart uses the multi-arch image
-`ghcr.io/abidals/frappehr:v16.62.0-suite-r2`. It is built from the official
-`frappe/erpnext:v16.62.0` image with the pinned upstream apps baked in:
-HRMS `v16.60.2`, CRM `v16.7.0`, Helpdesk `v16.3.0`, Wiki `3.6.0`,
-Insights `3.50.0-dev` and Telephony `0.0.1`.
+`ghcr.io/abidals/frappehr:v16.64.0-suite-r3`. It is built from the official
+`frappe/erpnext:v16.64.0` image with the pinned upstream apps baked in:
+HRMS `v16.61.0`, CRM `v16.10.0`, Helpdesk `v16.3.0`, Wiki `3.7.0`,
+Insights `3.52.1` and Telephony `0.0.1`.
 
 The image must be publicly pullable. If the GHCR package is private, make it
 public in **GitHub → your profile → Packages → frappehr → Package settings →

@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/abidals/frappehr
-  tag: "v16.62.0-suite-r2"
+  tag: "v16.64.0-suite-r3"
   pullPolicy: IfNotPresent
 
 mariadb:

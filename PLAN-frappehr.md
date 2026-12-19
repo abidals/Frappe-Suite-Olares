@@ -9,11 +9,11 @@ this chart. Keep this file updated whenever the chart changes.
 | --- | --- |
 | App name / id | `frappehr` |
 | Chart version | `1.1.1` |
-| Included apps | ERPNext 16.62.0, Frappe HR 16.60.2, CRM 16.7.0, Helpdesk 16.3.0, Wiki 3.6.0, Insights 3.50.0-dev, Telephony 0.0.1 |
-| App version | `16.62.0` |
-| Base image | `frappe/erpnext:v16.62.0` (official, multi-arch) |
-| Pinned sources | HRMS `v16.60.2`; CRM `v16.7.0`; Helpdesk `v16.3.0`; Wiki `7edffad`; Insights `77e67c5`; Telephony `99c0c3b` |
-| Published image | `ghcr.io/abidals/frappehr:v16.62.0-suite-r2` (multi-arch) |
+| Included apps | ERPNext 16.64.0, Frappe HR 16.61.0, CRM 16.10.0, Helpdesk 16.3.0, Wiki 3.7.0, Insights 3.52.1, Telephony 0.0.1 |
+| App version | `16.64.0` |
+| Base image | `frappe/erpnext:v16.64.0` (official, multi-arch) |
+| Pinned sources | HRMS `v16.61.0`; CRM `v16.10.0`; Helpdesk `v16.3.0`; Wiki `v3.7.0`; Insights `v3.52.1`; Telephony `ce3eed5` |
+| Published image | `ghcr.io/abidals/frappehr:v16.64.0-suite-r3` (multi-arch) |
 | Database image | `mariadb:11.8.10` (official, multi-arch) |
 | Cache/queue image | `redis:7.4.12-alpine` (official, multi-arch) |
 | Architectures | `amd64`, `arm64` |
@@ -113,14 +113,15 @@ CronJob frappehr-site-backup (daily 03:00, no mesh/Linkerd sidecars)
 
 ## Key decisions
 
-1. **Official upstream base image, not a fork.** `frappe/erpnext:v16.62.0`
+1. **Official upstream base image, not a fork.** `frappe/erpnext:v16.64.0`
    is public and multi-arch (amd64, arm64). The chart's only custom image is a
    thin layer that adds the pinned suite apps, so anyone can pull it without a
    private registry.
 2. **Pin app branches, not develop.** CRM and Helpdesk use their `version-16`
-   tags; HRMS uses `v16.60.2`; Wiki, Insights and Telephony use exact commits
-   from `develop` that declare support for Frappe 16. This avoids pulling
-   Frappe 17 development code into an ERPNext 16 site.
+   tags; HRMS uses `v16.61.0`; Wiki and Insights use their release tags
+   (`v3.7.0`, `v3.52.1`); Telephony uses an exact `develop` commit that
+   declares support for Frappe 16. This avoids pulling Frappe 17 development
+   code into an ERPNext 16 site.
 3. **Install in dependency order.** ERPNext first, then Frappe HR, Telephony,
    CRM, Helpdesk, Wiki and Insights. Helpdesk declares
    `required_apps = ["frappe/telephony"]`, so Telephony must be present before
@@ -209,7 +210,7 @@ Build and push:
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
   --push \
-  -t ghcr.io/abidals/frappehr:v16.62.0-suite-r2 \
+  -t ghcr.io/abidals/frappehr:v16.64.0-suite-r3 \
   -t ghcr.io/abidals/frappehr:latest \
   -f image/Dockerfile image
 ```
@@ -322,7 +323,7 @@ The suite install was upgraded from 1.0.5 with data kept. Unchecked items still
 need a run, preferably after the setup wizard is completed.
 
 - [x] `olares-cli chart lint ./frappehr` passes.
-- [x] Image pulls anonymously from `ghcr.io/abidals/frappehr:v16.62.0-suite-r2`.
+- [x] Image pulls anonymously from `ghcr.io/abidals/frappehr:v16.64.0-suite-r3`.
 - [x] Pods reach `Running`: `frappehr` 8/8, `frappehr-mariadb` 3/3,
       `frappehr-redis` 3/3.
 - [x] `init-frappehr` completes and logs `Frappe HR initialization complete`.
@@ -384,6 +385,11 @@ need a run, preferably after the setup wizard is completed.
   and private file tarballs. The previously stuck `frappehr-backup-29939220`
   Job was removed by renaming the CronJob; the schedule was restored to the
   daily 03:00 run.
+- 2026-12-19: 1.1.4 upstream refresh verified on `my@le3p.com` (amd64):
+  image `v16.64.0-suite-r3`, pod 9/9; site apps frappe 16.67.1, ERPNext
+  16.64.0, HRMS 16.61.0, CRM 16.10.0, Helpdesk 16.3.0, Wiki 3.7.0 and
+  Insights 3.52.1; Hub and all app routes render with zero console errors and
+  zero failed requests; the Flow daemon runs; `latest` re-tagged to r3.
 - 2026-12-10: 1.1.3 fixed the Flow sidecar crash after a stop/start: stale
   `daemon.pid` made `serve` call `ps`, which is absent from the image. The
   sidecar now removes the runtime PID and socket before launching `serve`.
@@ -431,8 +437,8 @@ need a run, preferably after the setup wizard is completed.
   system.
 - Wiki's app route is `/wiki-app` (the Hub links there); `/wiki` is not a
   public route.
-- Insights is pinned to a `3.50.0-dev` commit because there is no version-16
-  release tag yet. Re-test before changing that commit.
+- Insights is pinned to the `v3.52.1` tag (its own 3.x versioning, independent
+  of the v16 line). Re-test before changing that pin.
 - The Hub page is a small custom page in the image, not an upstream Frappe
   app; keep it updated when apps or routes change.
 - Frappe Suite (Drive/Writer/Sheets/Slides/Meet/Mail/Calendar) is not included.
@@ -497,6 +503,7 @@ olares-cli settings apps list
 
 | Chart | App | Date | Notes |
 | --- | --- | --- | --- |
+| 1.1.4 | 16.64.0 | 2026-12-19 | Refresh every upstream app to its latest v16-line release: ERPNext 16.64.0, HRMS 16.61.0, CRM 16.10.0, Wiki 3.7.0, Insights 3.52.1 and Telephony commit `ce3eed5`; image `v16.64.0-suite-r3` |
 | 1.1.3 | 16.62.0 | 2026-12-10 | Clear the Flow daemon's stale `daemon.pid`/socket before the sidecar starts, fixing the `ps: not found` crash loop after stop/start; image unchanged at `v16.62.0-suite-r2` |
 | 1.1.2 | 16.62.0 | 2026-12-06 | Run the built-in Flow agent daemon as a sidecar sharing `/home/frappe/frappe-bench/flow-server` with the backend, fixing `flow server unreachable` after a pod restart; image unchanged at `v16.62.0-suite-r2` |
 | 1.1.1 | 16.62.0 | 2026-12-05 | Fix the Hub Wiki link to `/wiki-app`; image `v16.62.0-suite-r2` |
